@@ -1,0 +1,15 @@
+{
+  "name": "my-mods",
+  "description": "Local forks of Claude Code mods.",
+  "owner": {
+    "name": "its-musthafa"
+  },
+  "plugins": [
+    {
+      "name": "next-steps",
+      "description": "Fork of hamzafer's next-steps, off by default (no Haiku calls until enabled in /config).",
+      "version": "0.2.1-optin",
+      "source": "./next-steps"
+    }
+  ]
+}
