@@ -5,7 +5,7 @@ Paste this into the Claude Code session on the server.
 ````text
 Set up my Claude Code mods and status line from my GitHub repo.
 
-Repo: git@github.com:its-musthafa/claude-mods-setup.git (private; if clone fails, tell me what auth is missing and wait; do not create keys or tokens without asking).
+Repo: https://github.com/its-musthafa/claude-mods-setup (private; clone with `gh repo clone its-musthafa/claude-mods-setup` or SSH `git@github.com:its-musthafa/claude-mods-setup.git`; if clone fails, tell me what auth is missing and wait; do not create keys or tokens without asking).
 
 Steps:
 1. Check prerequisites: `claude --version` (2.1+), `node -v` (18+), `git`. Report anything missing before proceeding.
