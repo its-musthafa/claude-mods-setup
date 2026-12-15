@@ -42,11 +42,23 @@ const pct = (label, p, resetsAt) => {
   return `${dim(label + ' ')}${esc(tone(p), bar(p) + ' ' + Math.round(p) + '%')}${reset}`
 }
 
+// Prompt cache: time left before it expires.
+const TTL = { '5m': 300, '1h': 3600 }
+const cache = () => {
+  const c = input.prompt_cache
+  if (!c || c.caching_observed === false) return null
+  const at = c.expires_at
+  if (c.warm === false || !at || at <= now) return esc(31, 'cache expired')
+  const low = TTL[c.ttl] && at - now < TTL[c.ttl] * 0.2
+  return `${dim('cache ')}${esc(low ? 33 : 32, left(at - now))}`
+}
+
 const modes = [badge('.caveman-active', '🪨'), badge('.ponytail-active', '🐴')].filter(Boolean)
 const ctx = input.context_window?.used_percentage
 const usd = input.cost?.total_cost_usd
 const left1 = [
   ctx != null ? pct('ctx', ctx) : null,
+  cache(),
   usd != null ? dim(`$${usd.toFixed(2)}`) : null,
 ].filter(Boolean)
 const rl = input.rate_limits ?? {}
@@ -54,7 +66,7 @@ const right = [['5h', rl.five_hour], ['7d', rl.seven_day]]
   .filter(([, w]) => w && (!w.resets_at || w.resets_at > now))
   .map(([l, w]) => pct(l, w.used_percentage, w.resets_at))
 
-// ponytail: no width fitting, the line is ~85 columns; add truncation if a narrow terminal clips it
+// ponytail: no width fitting, the line is ~110 columns; add truncation if a narrow terminal clips it
 const row = [modes.join(' '), left1.join('   '), right.join('   ')].filter(Boolean).join(SEP)
 // Under the row: a dim hairline as wide as the row separates it from the mode line (rows can't be fractions).
 // The no-break space above gives air under the prompt; emoji count as two columns.
